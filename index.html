@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工作生活 App</title>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<div id="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">W</div>
+      <div class="brand-text">
+        <div class="brand-title">工作生活</div>
+        <div class="brand-sub">本机工作台</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="sidebar-foot">
+      <span class="dot-live"></span>数据保存在本机
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb" id="crumb">首页总览</div>
+      <div class="date-cn" id="date-cn"></div>
+      <div class="topbar-right">
+        <button class="btn btn-ghost" id="btn-search" title="搜索（/）">搜索</button>
+        <button class="btn btn-ghost" id="btn-memo" title="快速备忘">快速备忘</button>
+        <span class="save-toast" id="save-toast">已保存</span>
+      </div>
+    </header>
+    <main class="view" id="view"></main>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+
+<script src="assets/icons.js"></script>
+<script src="src/core/clock.js"></script>
+<script src="src/core/id.js"></script>
+<script src="src/core/events.js"></script>
+<script src="src/core/schema.js"></script>
+<script src="src/core/store.js"></script>
+<script src="src/core/ui.js"></script>
+<script src="src/core/table.js"></script>
+<script src="src/core/domain.js"></script>
+<script src="src/modules/home.js"></script>
+<script src="src/modules/plan.js"></script>
+<script src="src/modules/media.js"></script>
+<script src="src/modules/media-board.js"></script>
+<script src="src/modules/media-data.js"></script>
+<script src="src/modules/media-calendar.js"></script>
+<script src="src/modules/media-view.js"></script>
+<script src="src/modules/dev.js"></script>
+<script src="src/modules/dev-view.js"></script>
+<script src="src/modules/consult.js"></script>
+<script src="src/modules/consult-view.js"></script>
+<script src="src/modules/fitness.js"></script>
+<script src="src/modules/fitness-view.js"></script>
+<script src="src/modules/food.js"></script>
+<script src="src/modules/food-view.js"></script>
+<script src="src/modules/play.js"></script>
+<script src="src/modules/play-view.js"></script>
+<script src="src/modules/settings.js"></script>
+<script src="src/modules/settings-view.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

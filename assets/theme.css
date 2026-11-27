@@ -1,0 +1,325 @@
+/* ===== 界面风格增强层 =====
+   参考：浅色底 + 玫红主色 + 柔粉彩卡片 + 大圆角 + 大留白
+   加载顺序在 styles.css 之后，用变量覆盖与选择器增强，不改任何业务代码。 */
+
+/* ---------- 品牌标识 ---------- */
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: linear-gradient(140deg, #e8457a 0%, #d92b5c 100%);
+  box-shadow: 0 3px 10px rgba(217, 43, 92, .28);
+  font-size: 16px;
+}
+
+.brand-title { font-size: 15.5px; font-weight: 700; letter-spacing: -.01em; }
+.brand-sub { font-size: 11.5px; color: var(--ink-3); letter-spacing: .02em; }
+
+/* ---------- 侧栏导航 ---------- */
+.nav-group-label {
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  color: var(--ink-3);
+  padding: 16px 10px 6px;
+  font-weight: 600;
+}
+
+.nav-item {
+  border-radius: 11px;
+  padding: 9px 11px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  transition: background .16s ease, color .16s ease, transform .16s ease;
+}
+
+.nav-item:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.nav-item.active {
+  background: linear-gradient(135deg, #e8457a 0%, #d92b5c 100%);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 3px 12px rgba(217, 43, 92, .26);
+}
+
+.nav-item.active .ico { opacity: 1; }
+.nav-item.active .nav-badge {
+  background: rgba(255, 255, 255, .24);
+  color: #fff;
+}
+
+.nav-badge {
+  border-radius: 999px;
+  font-size: 10.5px;
+  height: 17px;
+  min-width: 17px;
+  font-weight: 600;
+}
+
+.sidebar-foot {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  padding: 14px 18px 18px;
+}
+
+.dot-live {
+  width: 7px;
+  height: 7px;
+  box-shadow: 0 0 0 3px rgba(217, 43, 92, .12);
+  background: var(--accent);
+}
+
+/* ---------- 顶栏 ---------- */
+.topbar {
+  height: 58px;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, .9);
+  backdrop-filter: blur(10px);
+}
+
+.crumb {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+.date-cn { font-size: 12px; color: var(--ink-3); }
+
+.save-toast {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  font-weight: 600;
+  padding: 4px 11px;
+}
+
+/* ---------- 内容区 ---------- */
+.view {
+  padding: 26px 28px 100px;
+  max-width: 1220px;
+}
+
+.section { margin-bottom: 26px; }
+
+.section-head { margin-bottom: 14px; gap: 12px; }
+.section-title { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+.section-sub { font-size: 12.5px; color: var(--ink-3); }
+
+/* ---------- 卡片：去掉硬边框，靠底色与留白分层 ---------- */
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: 0 1px 2px rgba(31, 29, 34, .03);
+  transition: box-shadow .18s ease, transform .18s ease;
+}
+
+/* 可点击的摘要卡有轻微浮起 */
+.card[style*="cursor: pointer"]:hover,
+.card[style*="cursor:pointer"]:hover {
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-1px);
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  border-radius: 10px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 550;
+  transition: background .16s, border-color .16s, color .16s, box-shadow .16s, transform .12s;
+}
+
+.btn:active { transform: translateY(.5px); }
+
+.btn-primary {
+  background: linear-gradient(135deg, #e8457a 0%, #d92b5c 100%);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(217, 43, 92, .24);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #ec5486 0%, #e03366 100%);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(217, 43, 92, .3);
+}
+
+.btn-sm { padding: 4px 11px; font-size: 12px; border-radius: 9px; }
+
+.btn-ghost { border-color: transparent; }
+.btn-ghost:hover { background: var(--line-2); }
+
+.btn-danger {
+  background: var(--danger-soft);
+  border-color: #f3cfcc;
+  color: var(--danger);
+}
+
+/* ---------- 输入控件 ---------- */
+.input, .select, .textarea {
+  border-radius: 10px;
+  padding: 8px 12px;
+  border-color: var(--line);
+  transition: border-color .16s, box-shadow .16s, background .16s;
+}
+
+.input:hover, .select:hover, .textarea:hover { border-color: #dcd7e0; }
+
+.input:focus, .select:focus, .textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3.5px rgba(217, 43, 92, .1);
+}
+
+/* ---------- 标签 ---------- */
+.chip {
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 550;
+  padding: 2px 9px;
+  background: var(--line-2);
+  color: var(--ink-2);
+}
+
+.chip-accent { background: var(--accent-soft); color: var(--accent); }
+.chip-blue { background: var(--blue-soft); color: var(--blue); }
+.chip-warn { background: var(--warn-soft); color: var(--warn); }
+.chip-danger { background: var(--danger-soft); color: var(--danger); }
+
+/* ---------- 复选框 ---------- */
+.checkbox {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  border-width: 1.5px;
+  border-color: #d8d3dd;
+  transition: background .14s, border-color .14s, transform .14s;
+}
+
+.checkbox.checked {
+  background: linear-gradient(135deg, #e8457a 0%, #d92b5c 100%);
+  border-color: transparent;
+  box-shadow: 0 1px 4px rgba(217, 43, 92, .3);
+}
+
+.checkbox:hover { border-color: var(--accent); }
+
+/* ---------- 列表 ---------- */
+.list-item {
+  padding: 11px 2px;
+  transition: background .14s;
+}
+
+.list-item:hover { background: var(--surface-2); }
+
+/* ---------- 提示条 ---------- */
+.banner {
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.banner-accent { background: var(--accent-soft); color: #8f2141; }
+.banner-warn { background: var(--warn-soft); color: #7d5b0c; }
+.banner-danger { background: var(--danger-soft); color: var(--danger); }
+
+/* ---------- 弹层 ---------- */
+.modal {
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(31, 29, 34, .12), 0 24px 60px rgba(31, 29, 34, .14);
+}
+
+.modal-head {
+  padding: 18px 22px 14px;
+  font-size: 15.5px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.modal-body { padding: 18px 22px; }
+
+.modal-foot {
+  padding: 13px 22px 18px;
+  border-top: 1px solid var(--line-2);
+  gap: 10px;
+}
+
+.modal-mask {
+  background: rgba(31, 29, 34, .32);
+  backdrop-filter: blur(2px);
+}
+
+/* ---------- 空状态 ---------- */
+.empty {
+  border: 1px dashed #e2dde7;
+  border-radius: 14px;
+  background: var(--surface-2);
+  padding: 38px 24px;
+}
+
+.empty-title { font-size: 14px; font-weight: 650; color: var(--ink-2); }
+
+/* ---------- 表格 ---------- */
+.tbl th {
+  font-size: 11.5px;
+  letter-spacing: .03em;
+  text-transform: none;
+  background: var(--surface-2);
+  color: var(--ink-3);
+}
+
+.tbl th, .tbl td { padding: 9px 12px; }
+
+/* ---------- 进度条等细节点缀 ---------- */
+.dot-live { border-radius: 50%; }
+
+/* ---------- 首屏摘要区（首页六张卡）彩色版本 ----------
+   通过 nth-child 给 grid-3 内的卡片上不同底色，
+   对应参考图里粉/黄/绿/蓝/紫的彩块分区。 */
+.grid-3 > .card:nth-child(1),
+.grid-4 > .card:nth-child(1) { background: var(--pink-soft); border-color: #f8d7e2; }
+
+.grid-3 > .card:nth-child(2),
+.grid-4 > .card:nth-child(2) { background: var(--yellow-soft); border-color: #f6e7bb; }
+
+.grid-3 > .card:nth-child(3),
+.grid-4 > .card:nth-child(3) { background: var(--green-soft); border-color: #cfe8d5; }
+
+.grid-3 > .card:nth-child(4),
+.grid-4 > .card:nth-child(4) { background: var(--blue-soft); border-color: #d6e4f3; }
+
+.grid-3 > .card:nth-child(5) { background: var(--lilac-soft); border-color: #dfd5f2; }
+
+.grid-3 > .card:nth-child(6) { background: #fdf0e3; border-color: #f5dfc6; }
+
+/* 彩块里的小字与标签在当前底色上保持可读 */
+.grid-3 > .card .tiny.muted,
+.grid-4 > .card .tiny.muted { color: #6d6472; }
+
+/* ---------- 数据面板统计卡 ---------- */
+.grid-3 > .card .section-title,
+.grid-4 > .card .section-title { font-size: 13.5px; }
+
+/* ---------- 滚动条 ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #ded9e3;
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover { background: #cdc6d4; }
+
+/* ---------- 选中文字 ---------- */
+::selection { background: rgba(217, 43, 92, .16); }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 760px) {
+  .view { padding: 18px 16px 80px; }
+  .topbar { padding: 0 16px; height: 54px; }
+  .crumb { font-size: 15.5px; }
+}
